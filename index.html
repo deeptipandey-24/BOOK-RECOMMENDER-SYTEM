@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Recommender System</title>
+
+  <!-- Bootstrap 3 -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+</head>
+
+<style>
+  .text-white {
+    color: white;
+  }
+</style>
+
+<body style="background-color:black">
+
+<nav class="navbar navbar-default" style="background-color:#FF6F00">
+  <div class="container-fluid">
+
+    <div class="navbar-header">
+      <a class="navbar-brand" >My Book Recommender</a>
+    </div>
+
+    <ul class="nav navbar-nav">
+      <li class="active"><a href="/">Home</a></li>
+      <li><a href="/recommend">Recommend</a></li>
+      <li><a >Contact</a></li>
+    </ul>
+
+  </div>
+</nav>
+
+<div class="container">
+  <h1 class="text-white" style="font-size:45px">Top 50 Books</h1>
+
+  <div class="row">
+    {% for i in range(book_name|length) %}
+      <div class="col-md-3 col-sm-6" style="margin-top:50px">
+        
+          <img src="{{ image_url[i] }}" >
+
+
+          <div class="caption">
+            <p class="text-white"><b>{{ book_name[i] }}</b></p>
+            <p class="text-white">{{ author[i] }}</p>
+            <p class="text-white">Votes: {{ votes[i] }}</p>
+            <p class="text-white">Rating: {{ rating[i] }}</p>
+          </div>
+        
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+</body>
+</html>
+
